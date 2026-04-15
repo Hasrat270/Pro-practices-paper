@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Practices — Exam Notes</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #1a1a1a; line-height: 1.6; padding: 2rem 1rem; }
+  .notes-wrap { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 2.5rem; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+  .page-title { font-size: 26px; font-weight: 600; color: #111; margin-bottom: 4px; }
+  .page-sub { font-size: 14px; color: #666; margin-bottom: 2rem; }
+  .toc { background: #f8f8f8; border-radius: 12px; border: 1px solid #e5e5e5; padding: 1rem 1.25rem; margin-bottom: 2.5rem; }
+  .toc-title { font-size: 12px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; }
+  .toc-item { font-size: 13px; color: #185FA5; padding: 3px 0; }
+  .section { margin-bottom: 2.5rem; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; padding-bottom: 10px; border-bottom: 1px solid #ececec; }
+  .section-num { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .num-blue { background: #E6F1FB; color: #185FA5; }
+  .num-teal { background: #E1F5EE; color: #0F6E56; }
+  .num-purple { background: #EEEDFE; color: #534AB7; }
+  .num-amber { background: #FAEEDA; color: #854F0B; }
+  .section-title { font-size: 20px; font-weight: 600; color: #111; }
+  .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .card-title { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 8px; }
+  .def-box { background: #E6F1FB; border-left: 3px solid #185FA5; border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; color: #0C447C; line-height: 1.6; }
+  .points { list-style: none; padding: 0; }
+  .points li { font-size: 14px; color: #222; line-height: 1.65; padding: 4px 0 4px 22px; position: relative; }
+  .points li::before { content: "→"; position: absolute; left: 0; color: #888; font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .mini-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 0.85rem 1rem; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
+  .badge-green { background: #EAF3DE; color: #3B6D11; }
+  .badge-red { background: #FCEBEB; color: #A32D2D; }
+  .badge-blue { background: #E6F1FB; color: #185FA5; }
+  .badge-amber { background: #FAEEDA; color: #854F0B; }
+  .badge-purple { background: #EEEDFE; color: #534AB7; }
+  .char-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 1rem; }
+  .char-item { background: #f8f8f8; border-radius: 8px; padding: 10px; text-align: center; }
+  .char-num { font-size: 22px; font-weight: 700; color: #185FA5; }
+  .char-name { font-size: 13px; font-weight: 600; color: #111; }
+  .char-desc { font-size: 11px; color: #777; }
+  .scenario-box { background: #f8f8f8; border-radius: 12px; border: 1px solid #e5e5e5; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .scenario-label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+  .scenario-title { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 8px; }
+  .q-block { border-left: 3px solid #9FE1CB; padding: 8px 14px; margin-bottom: 10px; border-radius: 0 8px 8px 0; background: #f9fefc; }
+  .q-label { font-size: 12px; font-weight: 600; color: #0F6E56; margin-bottom: 4px; }
+  .q-text { font-size: 13px; color: #222; line-height: 1.55; }
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  .swot-cell { border-radius: 12px; padding: 1rem; }
+  .swot-s { background: #EAF3DE; }
+  .swot-w { background: #FCEBEB; }
+  .swot-o { background: #E6F1FB; }
+  .swot-t { background: #FAEEDA; }
+  .swot-head { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .swot-s .swot-head { color: #3B6D11; }
+  .swot-w .swot-head { color: #A32D2D; }
+  .swot-o .swot-head { color: #185FA5; }
+  .swot-t .swot-head { color: #854F0B; }
+  .swot-cell ul { list-style: none; }
+  .swot-cell ul li { font-size: 13px; padding: 2px 0 2px 16px; position: relative; color: #222; }
+  .swot-s ul li::before { content: "+"; position: absolute; left: 0; color: #3B6D11; font-weight: 700; }
+  .swot-w ul li::before { content: "–"; position: absolute; left: 0; color: #A32D2D; font-weight: 700; }
+  .swot-o ul li::before { content: "↑"; position: absolute; left: 0; color: #185FA5; font-weight: 700; }
+  .swot-t ul li::before { content: "!"; position: absolute; left: 0; color: #854F0B; font-weight: 700; }
+  .org-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  .org-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 0.85rem 1rem; }
+  .org-name { font-size: 13px; font-weight: 600; color: #111; margin: 4px 0; }
+  .org-desc { font-size: 12px; color: #666; line-height: 1.5; }
+  .tip-box { background: #EEEDFE; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #3C3489; line-height: 1.6; margin-top: 8px; }
+  .fin-row { display: flex; gap: 10px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .fin-card { flex: 1; min-width: 150px; background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 0.85rem 1rem; }
+  .fin-name { font-size: 13px; font-weight: 600; color: #111; margin-bottom: 4px; }
+  .fin-desc { font-size: 12px; color: #666; line-height: 1.5; }
+  .law-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 1rem; }
+  .law-item { background: #f8f8f8; border-radius: 8px; padding: 10px; }
+  .law-name { font-size: 13px; font-weight: 600; color: #111; margin-bottom: 3px; }
+  .law-desc { font-size: 12px; color: #666; line-height: 1.4; }
+  hr.divider { border: none; border-top: 1px solid #ececec; margin: 2.5rem 0; }
+  .footer { text-align: center; font-size: 13px; color: #aaa; padding-top: 1rem; }
+  @media (max-width: 600px) {
+    .notes-wrap { padding: 1.25rem; }
+    .grid2, .swot-grid, .org-grid, .char-grid { grid-template-columns: 1fr; }
+    .char-grid { grid-template-columns: repeat(3, 1fr); }
+    .fin-row { flex-direction: column; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .notes-wrap { box-shadow: none; border-radius: 0; }
+    hr.divider { page-break-after: always; border: none; }
+  }
+</style>
+</head>
+<body>
+<div class="notes-wrap">
+  <p class="page-title">Professional Practices — Exam Notes</p>
+  <p class="page-sub">Dr. Salman Mahmood · Nazeer Hussain University · All topics consolidated</p>
+
+  <div class="toc">
+    <p class="toc-title">Topics Covered</p>
+    <div class="toc-grid">
+      <a class="toc-item" href="#s1">1. Introduction to Professionalism</a>
+      <a class="toc-item" href="#s2">2. Organizational Structure</a>
+      <a class="toc-item" href="#s3">3. Finance &amp; Software House</a>
+      <a class="toc-item" href="#s4">4. SWOT Analysis</a>
+      <a class="toc-item" href="#s5">5. Employee Relations Law</a>
+      <a class="toc-item" href="#s6">6. Scenario 1 — Matrix Structure</a>
+      <a class="toc-item" href="#s7">7. Scenario 2 — SWOT Launch</a>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num num-blue">1</div>
+      <h2 class="section-title">Introduction to Professionalism</h2>
+    </div>
+
+    <div class="def-box">
+      Professionalism refers to the conduct, behavior, and attitude of someone in a work or professional environment. A professional is judged not only by skills but also by behavior.
+    </div>
+
+    <div class="card">
+      <p class="card-title">Who is a Professional?</p>
+      <ul class="points">
+        <li>Has specialized education and training</li>
+        <li>Follows a set of standards or ethics</li>
+        <li>Is committed to continuous improvement</li>
+        <li>Takes responsibility for their actions</li>
+      </ul>
+      <div class="tip-box" style="margin-top:10px;">Example: A software engineer who writes clean code, meets deadlines, and respects team members is considered a professional.</div>
+    </div>
+
+    <div class="char-grid">
+      <div class="char-item"><div class="char-num">1</div><div class="char-name">Integrity</div><div class="char-desc">Honest &amp; ethical</div></div>
+      <div class="char-item"><div class="char-num">2</div><div class="char-name">Accountability</div><div class="char-desc">Owns their actions</div></div>
+      <div class="char-item"><div class="char-num">3</div><div class="char-name">Punctuality</div><div class="char-desc">Respects deadlines</div></div>
+      <div class="char-item"><div class="char-num">4</div><div class="char-name">Respect</div><div class="char-desc">Treats others well</div></div>
+      <div class="char-item"><div class="char-num">5</div><div class="char-name">Competence</div><div class="char-desc">Has required skills</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="badge badge-green">Professional ✓</span>
+        <ul class="points">
+          <li>Meets deadlines consistently</li>
+          <li>Respects colleagues</li>
+          <li>Takes responsibility</li>
+          <li>Communicates clearly</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <span class="badge badge-red">Non-Professional ✗</span>
+        <ul class="points">
+          <li>Misses deadlines</li>
+          <li>Disrespectful attitude</li>
+          <li>Blames others</li>
+          <li>Poor communication</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Importance of Professionalism</p>
+      <ul class="points">
+        <li>Builds a strong reputation</li>
+        <li>Helps in career growth and promotions</li>
+        <li>Creates trust between employees and employers</li>
+        <li>Improves workplace environment</li>
+      </ul>
+      <div class="tip-box" style="margin-top:8px;">Employers value attitude as much as technical skills.</div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Role of Professionals in Society</p>
+      <ul class="points">
+        <li>Apply specialized knowledge to solve real-world problems</li>
+        <li>Drive sustainable economic growth</li>
+        <li>Develop cutting-edge technologies and optimize infrastructure</li>
+        <li>IT professionals keep hospitals, banks, and government agencies running securely</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 2 -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num num-teal">2</div>
+      <h2 class="section-title">Organizational Structure</h2>
+    </div>
+
+    <div class="def-box">
+      An organization is a formal system designed to coordinate tasks and reporting relationships to achieve a common goal. Structure provides the "skeleton" of the company — defining authority, career paths, and information flow.
+    </div>
+
+    <div class="org-grid">
+      <div class="org-card"><span class="badge badge-blue">Functional</span><p class="org-name">Grouped by Specialty</p><p class="org-desc">IT, HR, Marketing each form separate departments. Best for building deep expertise.</p></div>
+      <div class="org-card"><span class="badge badge-green">Divisional</span><p class="org-name">Grouped by Product/Region</p><p class="org-desc">Each division operates somewhat independently. Good for large companies in multiple markets.</p></div>
+      <div class="org-card"><span class="badge badge-purple">Matrix</span><p class="org-name">Dual Reporting Lines</p><p class="org-desc">Employees report to both a Functional Manager and a Project Manager. Very common in tech companies.</p></div>
+      <div class="org-card"><span class="badge badge-amber">Flat / Horizontal</span><p class="org-name">Few Management Levels</p><p class="org-desc">High autonomy, fast decisions. Common in startups. Relies on self-management.</p></div>
+    </div>
+
+    <div class="tip-box">Key benefit of structure: prevents duplication of effort, defines accountability, and makes information flow predictable from leadership to technical teams.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 3 -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num num-purple">3</div>
+      <h2 class="section-title">Finance &amp; Anatomy of a Software House</h2>
+    </div>
+
+    <div class="def-box">
+      Finance = planning for the future and managing company wealth. Accounting = recording past transactions and ensuring legal compliance. A software professional needs finance literacy to justify project costs and understand business priorities.
+    </div>
+
+    <p style="font-size:14px; font-weight:600; color:#111; margin-bottom:8px;">The 3 Essential Financial Statements</p>
+    <div class="fin-row">
+      <div class="fin-card"><p class="fin-name">Balance Sheet</p><p class="fin-desc">Snapshot of Assets vs Liabilities at a specific point in time. Shows what the company owns vs owes.</p></div>
+      <div class="fin-card"><p class="fin-name">Income Statement (P&amp;L)</p><p class="fin-desc">Revenue vs Expenses over a period. Shows if the company is making a profit.</p></div>
+      <div class="fin-card"><p class="fin-name">Cash Flow Statement</p><p class="fin-desc">Tracks actual movement of cash. A profitable company can still fail if it can't pay its employees.</p></div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Anatomy of a Software House</p>
+      <ul class="points">
+        <li>A specialized organization focused on production &amp; maintenance of software</li>
+        <li>Business side — Sales and Marketing</li>
+        <li>Product side — Design and Strategy</li>
+        <li>Engineering side — Development and Testing (the "factory floor")</li>
+        <li>All three must work in harmony for a technically sound and commercially viable product</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Key Production Roles</p>
+      <div class="law-row">
+        <div class="law-item"><p class="law-name">Developers</p><p class="law-desc">Write the core logic and features</p></div>
+        <div class="law-item"><p class="law-name">QA Engineers</p><p class="law-desc">Gatekeepers of quality and excellence</p></div>
+        <div class="law-item"><p class="law-name">Business Analysts</p><p class="law-desc">Translate client ideas into technical requirements</p></div>
+        <div class="law-item"><p class="law-name">Project Managers</p><p class="law-desc">Keep timeline and budget on track</p></div>
+        <div class="law-item"><p class="law-name">DevOps / SRE</p><p class="law-desc">Deploy code safely and keep it running 24/7</p></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 4 -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num num-amber">4</div>
+      <h2 class="section-title">SWOT Analysis</h2>
+    </div>
+
+    <div class="def-box">
+      SWOT = Strengths, Weaknesses, Opportunities, Threats. A strategic planning tool to understand internal and external factors. S &amp; W are internal (controllable). O &amp; T are external (environmental).
+    </div>
+
+    <div class="swot-grid">
+      <div class="swot-cell swot-s"><p class="swot-head">Strengths (Internal ✓)</p><ul><li>Skilled development team</li><li>Strong client relationships</li><li>Modern software tools</li></ul></div>
+      <div class="swot-cell swot-w"><p class="swot-head">Weaknesses (Internal ✗)</p><ul><li>Outdated technology</li><li>Limited resources</li><li>Poor team communication</li></ul></div>
+      <div class="swot-cell swot-o"><p class="swot-head">Opportunities (External ↑)</p><ul><li>Emerging markets</li><li>New technologies</li><li>Strategic partnerships</li></ul></div>
+      <div class="swot-cell swot-t"><p class="swot-head">Threats (External !)</p><ul><li>Strong competitors</li><li>Changing regulations</li><li>Cybersecurity risks</li></ul></div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">SWOT in a Software House Context</p>
+      <ul class="points">
+        <li>Strengths (skilled teams) guide which projects to take on</li>
+        <li>Weaknesses (e.g. slow testing) highlight areas needing investment</li>
+        <li>Opportunities (new tech) can boost productivity if adopted timely</li>
+        <li>Threats (cyber attacks, competitors) must be actively managed</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 5 -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num num-blue">5</div>
+      <h2 class="section-title">Employee Relations Law</h2>
+    </div>
+
+    <div class="def-box">
+      Employee Relations Law governs the rights and responsibilities of employers and employees. It ensures fair, legal, and productive workplaces — preventing disputes, lawsuits, and reputational damage.
+    </div>
+
+    <div class="law-row">
+      <div class="law-item"><p class="law-name">Employment Contracts</p><p class="law-desc">Define roles, responsibilities, and terms of work</p></div>
+      <div class="law-item"><p class="law-name">Labor Rights</p><p class="law-desc">Protect minimum wages, working hours, and benefits</p></div>
+      <div class="law-item"><p class="law-name">Health &amp; Safety</p><p class="law-desc">Ensure safe and healthy working conditions</p></div>
+      <div class="law-item"><p class="law-name">Anti-Discrimination</p><p class="law-desc">Prevent unfair treatment based on gender, race, religion, or disability</p></div>
+      <div class="law-item"><p class="law-name">Grievance Procedures</p><p class="law-desc">Formal processes for resolving workplace conflicts</p></div>
+    </div>
+
+    <div class="tip-box">These laws create a framework for fair treatment and accountability. Compliance protects both employers and employees from legal consequences.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SCENARIO 1 -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num num-teal">S1</div>
+      <h2 class="section-title">Scenario 1 — Matrix Structure Dilemma</h2>
+    </div>
+
+    <div class="scenario-box">
+      <p class="scenario-label">The Situation</p>
+      <p class="scenario-title">Lead Developer caught between conflicting orders</p>
+      <p style="font-size:13px; color:#555; line-height:1.6;">You are a Lead Developer in a matrix-structured software house, reporting to both a Project Manager (PM) and a Technical Head (TH). The PM wants a new feature delivered by Friday to secure a bonus and maintain client relations. The TH has discovered a serious security vulnerability and wants all development halted until it is fixed.</p>
+    </div>
+
+    <div class="q-block">
+      <p class="q-label">Q1 — Which task should you prioritize and why?</p>
+      <p class="q-text">Fix the security vulnerability first. Protecting user data is a fundamental professional and ethical responsibility. A system with known vulnerabilities cannot be considered reliable no matter how many new features it has. Secure software must always come before new functionality.</p>
+    </div>
+
+    <div class="q-block">
+      <p class="q-label">Q2 — How do you explain this to the Project Manager?</p>
+      <p class="q-text">Frame it in business terms: a data breach leads to legal penalties, financial losses, and serious reputational damage — consequences far more costly than missing a short-term bonus. Fixing the issue first is the safer and more responsible decision for the company long-term.</p>
+    </div>
+
+    <div class="q-block">
+      <p class="q-label">Q3 — What happens if you ignore the security issue?</p>
+      <p class="q-text">Hackers could exploit the flaw, causing unauthorized access and data theft. This may result in loss of customer trust, negative publicity, legal action against the company, and damage to future business and credibility.</p>
+    </div>
+
+    <div class="q-block">
+      <p class="q-label">Q4 — Whose authority takes priority in a matrix structure?</p>
+      <p class="q-text">Both managers have authority in their own domains. However, when it involves safety, ethics, and legal compliance, the Technical Head's direction takes priority. This protects the company from serious long-term risks.</p>
+    </div>
+
+    <div class="tip-box">Key takeaway: Ethics and safety override deadlines. In a matrix structure, technical/safety concerns beat business pressure when the risk is severe.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SCENARIO 2 -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num num-purple">S2</div>
+      <h2 class="section-title">Scenario 2 — SWOT-Based Product Launch Decision</h2>
+    </div>
+
+    <div class="scenario-box">
+      <p class="scenario-label">The Situation</p>
+      <p class="scenario-title">Project Manager must decide: launch now, delay, or pivot?</p>
+      <p style="font-size:13px; color:#555; line-height:1.6;">You are a PM in a mid-sized software house considering launching a new cloud product for small businesses. Competitors are already moving. You've conducted a SWOT analysis revealing both internal strengths/weaknesses and external opportunities/threats.</p>
+    </div>
+
+    <div class="swot-grid" style="margin-bottom:1rem;">
+      <div class="swot-cell swot-s"><p class="swot-head">Strengths</p><ul><li>Skilled, innovative dev team</li><li>Strong existing client relations</li></ul></div>
+      <div class="swot-cell swot-w"><p class="swot-head">Weaknesses</p><ul><li>Limited marketing resources</li><li>Outdated testing tools</li></ul></div>
+      <div class="swot-cell swot-o"><p class="swot-head">Opportunities</p><ul><li>Growing SMB cloud market</li><li>Demand for cost-effective tools</li><li>Potential partnerships</li></ul></div>
+      <div class="swot-cell swot-t"><p class="swot-head">Threats</p><ul><li>Competitors launching soon</li><li>New data privacy regulations</li></ul></div>
+    </div>
+
+    <div class="q-block">
+      <p class="q-label">Q1 — How to leverage strengths effectively?</p>
+      <p class="q-text">Use the skilled dev team to ensure high-quality, reliable output. Leverage strong client relationships for early product testing, feedback gathering, and initial promotion. These are the foundation of a successful launch.</p>
+    </div>
+
+    <div class="q-block">
+      <p class="q-label">Q2 — What weaknesses must be addressed before proceeding?</p>
+      <p class="q-text">Invest in better testing frameworks to improve product quality. Develop a targeted marketing strategy to compensate for limited marketing resources. Both must be addressed before launch to reduce risk and improve chances of success.</p>
+    </div>
+
+    <div class="q-block">
+      <p class="q-label">Q3 — Which opportunities to capitalize on and how?</p>
+      <p class="q-text">The growing SMB cloud market is the top priority — build features specifically tailored to that segment. Explore partnerships and promotional campaigns to expand market reach quickly while the window is open.</p>
+    </div>
+
+    <div class="q-block">
+      <p class="q-label">Q4 — How to mitigate threats?</p>
+      <p class="q-text">Monitor competitors closely and differentiate the product clearly. Ensure full compliance with data privacy regulations to avoid legal and financial penalties. Proactive risk management protects both reputation and business continuity.</p>
+    </div>
+
+    <div class="tip-box">Key takeaway: SWOT is not just analysis — it drives action. Strengths guide what to do, weaknesses what to fix, opportunities what to pursue, threats what to guard against.</div>
+  </div>
+
+  <div class="footer">Good luck on your paper tomorrow! You've got this. 💪</div>
+</div>
+</body>
+</html>
